@@ -1,0 +1,21 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+.DS_Store
+
+# Secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.wrangler/
+
+# Test recordings never go in git (B2, Legal rule 7)
+recordings/
+*.mp3
+*.mp4
+*.m4a
+*.wav
+*.mov
+*.webm

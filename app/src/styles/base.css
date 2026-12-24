@@ -1,0 +1,10 @@
+:root {
+  color-scheme: light dark;
+  --font-size-body: 20px;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  font-size: var(--font-size-body);
+  margin: 1.5rem;
+}

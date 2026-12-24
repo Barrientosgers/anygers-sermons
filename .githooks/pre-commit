@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+gitleaks git --staged --no-banner --redact .
+npm run check
