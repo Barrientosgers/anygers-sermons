@@ -8,3 +8,25 @@ body {
   font-size: var(--font-size-body);
   margin: 1.5rem;
 }
+
+button {
+  font: inherit;
+  min-height: 56px;
+  width: 100%;
+  margin-bottom: 0.75rem;
+}
+
+.transcript {
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.interim {
+  opacity: 0.6;
+}
+
+pre {
+  font-size: 0.7rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

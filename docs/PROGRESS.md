@@ -5,7 +5,13 @@ Done: scaffold, lint/type/test/build tooling, secret scan, license check, CI and
 workflows, SERVICES.md.
 Waiting on Gerson: read SERVICES.md and approve Phase 0.
 
+## Phase 1: real-phone feasibility test (in progress, 2026-12-24)
+Built: test page `app/prueba.html`, listening with auto-restart, Spanish voice, wake lock, report
+without transcript text. Tested only with a fake recognizer. No real phone has run it.
+Next: choose how to open it on phones over HTTPS, then log results in FIELD_TESTS.md.
+
 ## Decisions
+- Restart at once after a healthy session; after failures wait 0.5-4 s and stop after 5 in a row.
 - BlueOak-1.0.0 added to the allowed licenses (Gerson, 2026-12-24); extends B2 Legal rule 1.
 - Support any phone, not only the family's.
 - Name: AnyGer's Sermons (folder `anygers-sermons`), replacing the placeholder "Escucha".

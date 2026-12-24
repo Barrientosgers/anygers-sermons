@@ -6,5 +6,8 @@ export function renderInicio(root: HTMLElement): void {
   title.textContent = "AnyGer's Sermons";
   const note = document.createElement('p');
   note.textContent = MACHINE_TRANSLATION_LABEL;
-  root.replaceChildren(title, note);
+  const link = document.createElement('a');
+  link.href = './prueba.html';
+  link.textContent = 'Prueba del teléfono';
+  root.replaceChildren(title, note, link);
 }
