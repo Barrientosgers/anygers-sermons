@@ -4,6 +4,8 @@ export default defineConfig({
   root: 'app',
   // Relative paths so the build also works under a GitHub Pages sub-folder.
   base: './',
+  // Lets phones reach the preview through a temporary Cloudflare Quick Tunnel.
+  preview: { allowedHosts: ['.trycloudflare.com'] },
   build: {
     outDir: '../dist',
     emptyOutDir: true,
