@@ -8,7 +8,11 @@ Waiting on Gerson: read SERVICES.md and approve Phase 0.
 ## Phase 1: real-phone feasibility test (in progress, 2026-12-24)
 Built: test page `app/prueba.html`, listening with auto-restart, Spanish voice, wake lock, report
 without transcript text. Tested only with a fake recognizer. No real phone has run it.
-Next: choose how to open it on phones over HTTPS, then log results in FIELD_TESTS.md.
+Phone access: Cloudflare Quick Tunnel (no account). Link closed 2026-12-24 at a break.
+**Next step:** run `npm run build`, `npx vite preview --port 4180 --strictPort` and
+`cloudflared tunnel --url http://localhost:4180`; then test whether English keeps arriving while
+the phone speaks Spanish (headphones on), and collect the copied report for each phone.
+So far only "English words appear" is confirmed, device not reported.
 
 ## Decisions
 - Restart at once after a healthy session; after failures wait 0.5-4 s and stop after 5 in a row.
