@@ -47,8 +47,13 @@ export function renderPrueba(root: HTMLElement): void {
   const lines: string[] = [];
   const counts = { results: 0, resultsWhileSpeaking: 0, restarts: 0 };
   let speaking = false;
+  // Time spent listening with the voice silent or speaking, to compare how much is heard.
+  const seconds = { quiet: 0, speaking: 0 };
   let listening = false;
   let wakeLock: WakeLockSentinel | undefined;
+
+  const rate = (updates: number, time: number) =>
+    time ? `${(updates / time).toFixed(2)} (${updates} in ${time}s)` : 'not measured';
 
   // The report holds events and counts only, never what was said.
   function draw(): void {
@@ -60,6 +65,8 @@ export function renderPrueba(root: HTMLElement): void {
       `opened from home screen: ${installed ? 'yes' : 'no'}`,
       `speech recognition: ${findRecognition(window) ? 'yes' : 'NO'}`,
       `spanish voice: ${voice ? `${voice.name} (${voice.lang})` : 'none listed'}`,
+      `updates per second, voice silent: ${rate(counts.results - counts.resultsWhileSpeaking, seconds.quiet)}`,
+      `updates per second, voice speaking: ${rate(counts.resultsWhileSpeaking, seconds.speaking)}`,
       `results: ${counts.results}, while speaking: ${counts.resultsWhileSpeaking}`,
       `restarts: ${counts.restarts}`,
       ...lines,
@@ -166,6 +173,12 @@ export function renderPrueba(root: HTMLElement): void {
       () => (copy.textContent = 'No se pudo copiar: seleccione el texto'),
     );
   });
+
+  setInterval(() => {
+    if (!listening) return;
+    seconds[speaking ? 'speaking' : 'quiet']++;
+    draw();
+  }, 1000);
 
   draw();
 }
