@@ -26,7 +26,7 @@ Recheck before relying on any of this.
 - KV: 100,000 reads and **1,000 writes per day** ([KV limits](https://developers.cloudflare.com/kv/platform/limits/)).
   Too few for one usage-count write per translated sentence.
 - Durable Objects (SQLite) are on the free plan with 100,000 rows written per day
-  ([pricing](https://developers.cloudflare.com/workers/platform/pricing/)); a candidate for the usage meter.
+  ([pricing](https://developers.cloudflare.com/workers/platform/pricing/)); used for the usage limiter.
 
 ## GitHub Pages
 - Site up to 1 GB; 100 GB/month bandwidth (soft); 10 builds/hour, not applied to custom Actions

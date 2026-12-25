@@ -17,12 +17,16 @@ So far only "English words appear" is confirmed, device not reported.
 Started at Gerson's request before Phase 1 was finished. STILL OPEN from Phase 1: dad's Android,
 the longer iPhone test (much fewer updates while the voice spoke), iPhone home-screen app.
 Built: segmenter, translation queue, `worker/` `/translate`, `app/envivo.html`. Fakes only; no
-real DeepL call yet. Worker is NOT deployable until usage caps and rate limit exist.
-Needs: DeepL and Cloudflare accounts, wrangler (new dependency), usage-counter design.
+real DeepL call yet. Usage limiter built (Durable Object): 100,000 chars/day, 450,000/month, 60 requests/minute per
+address; `/usage` shows totals. Not deployed; wrangler config never validated by wrangler.
+Needs: Gerson's DeepL and Cloudflare accounts, then scripts/deploy-worker.sh.
 Unverified: ES-419 on a free key (next-gen models only); whether iPhone settles results often
 enough (test page now counts "settled results").
 
 ## Decisions
+- Usage limiter uses a Durable Object, not Workers KV (1,000 writes/day is too few) (approved).
+- wrangler is run only for deploys (pinned, via npx), never a project dependency: it pulls in an
+  LGPL part (approved).
 - Restart at once after a healthy session; after failures wait 0.5-4 s and stop after 5 in a row.
 - BlueOak-1.0.0 added to the allowed licenses (Gerson, 2026-12-24); extends B2 Legal rule 1.
 - Support any phone, not only the family's.

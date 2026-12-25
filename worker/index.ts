@@ -1,12 +1,20 @@
 // Cloudflare Worker: keeps the DeepL key off the phone.
 // NEVER log request or reply text (BUILD_PROMPT B2, Legal rule 5).
-// NOT READY TO DEPLOY: daily/monthly caps and the per-device rate limit are still missing.
+// Deploy with scripts/deploy-worker.sh. Limits are set in wrangler.jsonc.
+import type { Caps, UsageMeter } from './meter';
+
+export { UsageMeter } from './meter';
+
 export interface Env {
   DEEPL_API_KEY: string;
   /** Comma-separated list of app addresses allowed to call us. */
   ALLOWED_ORIGINS: string;
   /** DeepL target language. ES-419 is Latin American Spanish. */
   TARGET_LANG?: string;
+  DAILY_CHARS: string;
+  MONTHLY_CHARS: string;
+  REQUESTS_PER_MINUTE: string;
+  USAGE: { getByName(name: string): Pick<UsageMeter, 'consume' | 'used'> };
 }
 
 export const MAX_TEXT_CHARS = 1000;
@@ -21,7 +29,23 @@ export default {
     const cors = { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' };
     const reply = (status: number, body: object) => Response.json(body, { status, headers: cors });
 
-    if (new URL(request.url).pathname !== '/translate') return reply(404, { error: 'not-found' });
+    // A missing or mistyped limit counts as zero, so nothing gets through unmetered.
+    const caps: Caps = {
+      dailyChars: Number(env.DAILY_CHARS) || 0,
+      monthlyChars: Number(env.MONTHLY_CHARS) || 0,
+      requestsPerMinute: Number(env.REQUESTS_PER_MINUTE) || 0,
+    };
+    const meter = () => env.USAGE.getByName('all');
+
+    const { pathname } = new URL(request.url);
+    if (pathname === '/usage' && request.method === 'GET') {
+      const { day, month } = await meter().used();
+      return reply(200, {
+        day: { used: day.chars, cap: caps.dailyChars },
+        month: { used: month.chars, cap: caps.monthlyChars },
+      });
+    }
+    if (pathname !== '/translate') return reply(404, { error: 'not-found' });
     if (request.method === 'OPTIONS') {
       return new Response(null, {
         status: 204,
@@ -37,6 +61,12 @@ export default {
     const body = (await request.json().catch(() => null)) as { text?: unknown } | null;
     const text = typeof body?.text === 'string' ? body.text.trim() : '';
     if (!text || text.length > MAX_TEXT_CHARS) return reply(400, { error: 'text' });
+
+    // Counted before calling DeepL, so a failed call can only make us more careful.
+    const client = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+    const verdict = await meter().consume(client, text.length, caps);
+    if (verdict === 'slow-down') return reply(503, { error: 'busy' });
+    if (verdict === 'cap') return reply(429, { error: 'cap' });
 
     let response: Response;
     try {

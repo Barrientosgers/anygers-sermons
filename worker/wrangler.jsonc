@@ -1,0 +1,19 @@
+// https://developers.cloudflare.com/workers/wrangler/configuration/
+{
+  "name": "anygers-sermons",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-25",
+  // No request logs: sermon text must never be recorded.
+  "observability": { "enabled": false },
+  "durable_objects": { "bindings": [{ "name": "USAGE", "class_name": "UsageMeter" }] },
+  "exports": { "UsageMeter": { "type": "durable-object", "storage": "sqlite" } },
+  "vars": {
+    // Add the app's published address here (comma-separated).
+    "ALLOWED_ORIGINS": "http://localhost:5173",
+    "TARGET_LANG": "ES-419",
+    // Under DeepL Free's 500,000 a month. Two phones use roughly 70,000 per sermon (estimate).
+    "DAILY_CHARS": "100000",
+    "MONTHLY_CHARS": "450000",
+    "REQUESTS_PER_MINUTE": "60",
+  },
+}
