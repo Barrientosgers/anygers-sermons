@@ -1,9 +1,8 @@
 # Progress
 
-## Phase 0: setup and verification (done 2026-12-24, awaiting approval)
+## Phase 0: setup and verification (done and approved 2026-12-24)
 Done: scaffold, lint/type/test/build tooling, secret scan, license check, CI and manual Pages
 workflows, SERVICES.md.
-Waiting on Gerson: read SERVICES.md and approve Phase 0.
 
 ## Phase 1: real-phone feasibility test (in progress, 2026-12-24)
 Built: test page `app/prueba.html`, listening with auto-restart, Spanish voice, wake lock, report
