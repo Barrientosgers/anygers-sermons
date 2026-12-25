@@ -9,6 +9,6 @@ export default defineConfig({
   build: {
     outDir: '../dist',
     emptyOutDir: true,
-    rollupOptions: { input: ['app/index.html', 'app/prueba.html'] },
+    rollupOptions: { input: ['app/index.html', 'app/prueba.html', 'app/envivo.html'] },
   },
 });

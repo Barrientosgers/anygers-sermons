@@ -8,6 +8,8 @@ export default defineConfig({
     command: 'npm run build && npm run preview',
     url: 'http://localhost:4173/',
     reuseExistingServer: false,
+    // A made-up address; the tests answer it themselves.
+    env: { VITE_WORKER_URL: 'https://worker.test' },
   },
   projects: [
     { name: 'desktop', use: devices['Desktop Chrome'] },

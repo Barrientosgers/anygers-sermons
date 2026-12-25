@@ -30,3 +30,13 @@ pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.subtitles p {
+  font-size: calc(var(--subtitle-size, 32px) * 0.75);
+  line-height: 1.35;
+}
+
+.subtitles p:last-child {
+  font-size: var(--subtitle-size, 32px);
+  font-weight: 600;
+}

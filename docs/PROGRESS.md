@@ -13,6 +13,15 @@ Phone access: Cloudflare Quick Tunnel (no account). Link closed 2026-12-24 at a 
 the phone speaks Spanish (headphones on), and collect the copied report for each phone.
 So far only "English words appear" is confirmed, device not reported.
 
+## Phase 2: translation and subtitles (in progress, 2026-12-25)
+Started at Gerson's request before Phase 1 was finished. STILL OPEN from Phase 1: dad's Android,
+the longer iPhone test (much fewer updates while the voice spoke), iPhone home-screen app.
+Built: segmenter, translation queue, `worker/` `/translate`, `app/envivo.html`. Fakes only; no
+real DeepL call yet. Worker is NOT deployable until usage caps and rate limit exist.
+Needs: DeepL and Cloudflare accounts, wrangler (new dependency), usage-counter design.
+Unverified: ES-419 on a free key (next-gen models only); whether iPhone settles results often
+enough (test page now counts "settled results").
+
 ## Decisions
 - Restart at once after a healthy session; after failures wait 0.5-4 s and stop after 5 in a row.
 - BlueOak-1.0.0 added to the allowed licenses (Gerson, 2026-12-24); extends B2 Legal rule 1.
