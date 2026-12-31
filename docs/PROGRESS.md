@@ -44,7 +44,7 @@ Temporary tunnel closed. Still to do before Phase 3 is done: the parents listen 
 
 Easier for the parents (Gerson approved, 2026-12-31; moved up from Phase 7): the site opens on "En
 vivo", one big button also starts the voice (on by default), other settings under "Ajustes", choices
-saved on the phone. `inicio.ts` and `main.ts` are now unused; delete if Gerson agrees.
+saved on the phone. The unused `inicio.ts` and `main.ts` were deleted (Gerson agreed).
 
 ## Phase 4: smart matching and verses (started 2026-12-31 at Gerson's request)
 Phase 3 still needs the parents' home test. Done: book names, reference detection, fixing misheard
