@@ -86,7 +86,7 @@ Waiting for a real-phone check.
 
 ## Icon (2026-12-31)
 Gerson chose "the book that speaks": `app/public/icon.svg` and `apple-touch-icon.png` (drawn for
-this project). Home-screen use is still untested for listening.
+this project). It works opened from the Home Screen on Gerson's test iPhone (his report); Android untested.
 
 ## Decisions
 - Pastor approved live transcription (reported by Gerson, 2026-12-30).
