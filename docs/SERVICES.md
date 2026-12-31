@@ -4,6 +4,8 @@ Checked **2026-12-24** by fetching the linked pages. "Not confirmed" means the p
 Recheck before relying on any of this.
 
 ## DeepL API Free (the terms call it "DeepL API Developer")
+- **Seen on Gerson's account (2026-12-30, reported):** 1,000,000 characters, monthly. This replaces the
+  500,000 figure below. A DeepL help article (seen only as a search summary) says one-time, not monthly.
 - **Characters:** 500,000 per month per DeepL's [usage limits page](https://developers.deepl.com/docs/resources/usage-limits),
   seen through web search; a direct read did not find the monthly figure word for word, or the reset rule.
 - **Data:** [terms](https://www.deepl.com/pro-license) 3.3.2: the free service "reserves the right to

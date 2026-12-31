@@ -23,7 +23,23 @@ Needs: Gerson's DeepL and Cloudflare accounts, then scripts/deploy-worker.sh.
 Unverified: ES-419 on a free key (next-gen models only); whether iPhone settles results often
 enough (test page now counts "settled results").
 
+## Phase 2 result (2026-12-31)
+Worker deployed at https://anygers-sermons.anygers-sermons.workers.dev; real DeepL calls work,
+ES-419 included. On Gerson's iPhone the Spanish appeared a few seconds after each sentence.
+The "Needs accounts / Not deployed / Unverified" lines above are out of date. Gerson then asked to
+start Phase 3.
+
+## Phase 3: the voice (built 2026-12-31, waiting for a real-phone test)
+"Escuchar" button, voice and speed settings, catch-up rule (more than 2 waiting: join them and
+speak 1.15x, more than 4: 1.3x, never above 1.6x; nothing skipped), 'headphones' tip.
+Not verified on a phone: whether listening keeps up while the voice talks, and iPhone voice
+behaviour. Settings are not saved between visits yet.
+The phone test uses a temporary tunnel passed with `deploy --var ALLOWED_ORIGINS:...`; a plain
+deploy goes back to localhost only. Build with `VITE_WORKER_URL` set to the Worker address.
+
 ## Decisions
+- Pastor approved live transcription (reported by Gerson, 2026-12-30).
+- Testing continues on an iPhone; dad's Android is not available for now (2026-12-30).
 - Usage limiter uses a Durable Object, not Workers KV (1,000 writes/day is too few) (approved).
 - wrangler is run only for deploys (pinned, via npx), never a project dependency: it pulls in an
   LGPL part (approved).
@@ -43,7 +59,6 @@ enough (test page now counts "settled results").
   an iPhone (for testing). Models and ages still unknown; headphones wired or Bluetooth?
 - Speech recognition in Chrome on iPhone is unverified (test in Phase 1, along with Safari).
 - Exact name for the MIT license (LICENSE file not created yet).
-- Permission from the pastor for live transcription (legal; Gerson to check).
 - DeepL may store free-API text permanently: acceptable?
 - Gemini free-tier terms (human review, "not for consumer use"): decide before Phase 6.
 - Before the first push: use a GitHub noreply email for commits if the personal one should stay private.

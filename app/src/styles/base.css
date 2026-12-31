@@ -40,3 +40,14 @@ pre {
   font-size: var(--subtitle-size, 32px);
   font-weight: 600;
 }
+
+label {
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+select {
+  font: inherit;
+  min-height: 56px;
+  max-width: 100%;
+}

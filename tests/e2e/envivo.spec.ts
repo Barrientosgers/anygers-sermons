@@ -44,3 +44,33 @@ test('shows the English and says so when translation fails', async ({ page }) =>
   await expect(page.locator('.subtitles p')).toHaveText('God so loved the whole world.');
   await expect(page.locator('.notice')).toContainText('Traducción en pausa');
 });
+
+test('reads the Spanish aloud after Escuchar', async ({ page }) => {
+  await page.addInitScript(() => {
+    const spoken: string[] = [];
+    Object.assign(window, { spoken });
+    // A fake voice that finishes at once and remembers what it was asked to say.
+    Object.defineProperty(window, 'speechSynthesis', {
+      value: {
+        getVoices: () => [],
+        cancel() {},
+        speak(utterance: SpeechSynthesisUtterance) {
+          spoken.push(utterance.text);
+          setTimeout(() => utterance.onend?.(new Event('end') as SpeechSynthesisEvent), 5);
+        },
+      },
+    });
+  });
+  await page.route('https://worker.test/translate', (route) =>
+    route.fulfill({
+      json: { text: 'De tal manera amó Dios al mundo.' },
+      headers: { 'Access-Control-Allow-Origin': '*' },
+    }),
+  );
+  await page.goto('./envivo.html');
+  await page.getByRole('button', { name: 'Escuchar en español' }).click();
+  await page.getByRole('button', { name: 'Empezar' }).click();
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { spoken: string[] }).spoken))
+    .toEqual(['Voz activada.', 'De tal manera amó Dios al mundo.']);
+});
