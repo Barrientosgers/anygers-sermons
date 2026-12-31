@@ -18,3 +18,4 @@ Real-phone results go here (from Phase 1).
 | 2026-12-31 | Gerson's test iPhone | Published site | New saved sermon showed its verse card (Gerson's report) | None reported | - |
 | 2026-12-31 | Gerson's test iPhone | Published site, new design | New design worked (Gerson's report) | None reported | - |
 | 2026-12-31 | Gerson's test iPhone | Added to Home Screen | Worked when opened from the home-screen icon (Gerson's report) | None reported | - |
+| 2026-12-31 | Gerson's test iPhone | Published site | The Ayuda home-screen steps worked (Gerson's report) | None reported | - |
