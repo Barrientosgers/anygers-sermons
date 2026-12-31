@@ -15,3 +15,4 @@ Real-phone results go here (from Phase 1).
 | 2026-12-31 | Gerson's test iPhone | Published site, with security policy | Subtitles, voice and verse card still worked (Gerson's report) | None reported | - |
 | 2026-12-31 | Gerson's test iPhone | Published site | Church word list worked (Gerson's report) | None reported | - |
 | 2026-12-31 | Gerson's test iPhone | Published site | Saved sermon worked (Gerson's report) | None reported | - |
+| 2026-12-31 | Gerson's test iPhone | Published site | New saved sermon showed its verse card (Gerson's report) | None reported | - |
