@@ -45,7 +45,7 @@ test('shows the English and says so when translation fails', async ({ page }) =>
   await expect(page.locator('.notice')).toContainText('Traducción en pausa');
 });
 
-test('reads the Spanish aloud after Escuchar', async ({ page }) => {
+test('reads the Spanish aloud after one tap', async ({ page }) => {
   await page.addInitScript(() => {
     const spoken: string[] = [];
     Object.assign(window, { spoken });
@@ -68,7 +68,7 @@ test('reads the Spanish aloud after Escuchar', async ({ page }) => {
     }),
   );
   await page.goto('./envivo.html');
-  await page.getByRole('button', { name: 'Escuchar en español' }).click();
+  // The voice is on by default: one tap is enough.
   await page.getByRole('button', { name: 'Empezar' }).click();
   await expect
     .poll(() => page.evaluate(() => (window as unknown as { spoken: string[] }).spoken))

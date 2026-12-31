@@ -42,6 +42,10 @@ Barrientosgers/anygers-sermons). Publish a new version with `gh workflow run pag
 push. Commits use the GitHub noreply address; history was rewritten once before the first push.
 Temporary tunnel closed. Still to do before Phase 3 is done: the parents listen at home.
 
+Easier for the parents (Gerson approved, 2026-12-31; moved up from Phase 7): the site opens on "En
+vivo", one big button also starts the voice (on by default), other settings under "Ajustes", choices
+saved on the phone. `inicio.ts` and `main.ts` are now unused; delete if Gerson agrees.
+
 ## Decisions
 - Pastor approved live transcription (reported by Gerson, 2026-12-30).
 - Testing continues on an iPhone; dad's Android is not available for now (2026-12-30).

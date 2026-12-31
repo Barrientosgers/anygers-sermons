@@ -41,6 +41,28 @@ pre {
   font-weight: 600;
 }
 
+.bar {
+  position: sticky;
+  top: 0;
+  padding: 0.5rem 0;
+  background: Canvas;
+}
+
+.start {
+  min-height: 96px;
+  font-size: 2rem;
+  font-weight: 700;
+  border: 0;
+  border-radius: 1rem;
+  background: #1d4ed8;
+  color: #fff;
+}
+
+summary {
+  min-height: 56px;
+  line-height: 56px;
+}
+
 label {
   display: block;
   margin-bottom: 0.75rem;

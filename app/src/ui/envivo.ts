@@ -2,6 +2,7 @@
 import { TranslationQueue, type Subtitle } from '../pipeline/queue';
 import { Segmenter } from '../pipeline/segmenter';
 import { NotConnected, WorkerTranslator } from '../pipeline/translator';
+import { loadSettings, saveSettings } from '../storage/settings';
 import { findRecognition, WebSpeechSource } from '../speech/web';
 import { Speaker } from '../voice/speaker';
 import { WebVoice } from '../voice/web';
@@ -18,15 +19,18 @@ const STATES = {
 export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): void {
   root.innerHTML = `
     <h1>En vivo</h1>
-    <button type="button" class="start">Empezar</button>
-    <button type="button" class="listen" aria-pressed="false">Escuchar en español</button>
-    <p class="tip" hidden>Póngase los audífonos.</p>
+    <div class="bar"><button type="button" class="start">Empezar</button></div>
     <p role="status">Detenido</p>
+    <button type="button" class="listen"></button>
+    <p class="tip">Póngase los audífonos.</p>
     <p class="label"></p>
     <p class="notice" hidden></p>
-    <label>Voz <select></select></label>
-    <label>Velocidad de la voz <input type="range" class="speed" min="0.8" max="1.3" step="0.05" value="1" /></label>
-    <label>Tamaño de la letra <input type="range" class="size" min="24" max="56" value="32" /></label>
+    <details>
+      <summary>Ajustes</summary>
+      <label>Voz <select></select></label>
+      <label>Velocidad de la voz <input type="range" class="speed" min="0.8" max="1.3" step="0.05" /></label>
+      <label>Tamaño de la letra <input type="range" class="size" min="24" max="56" /></label>
+    </details>
     <div class="subtitles" aria-live="polite"></div>`;
   const find = <T extends Element>(selector: string) => root.querySelector<T>(selector) as T;
   const button = find<HTMLButtonElement>('.start');
@@ -37,13 +41,28 @@ export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): 
   find<HTMLElement>('.label').textContent = MACHINE_TRANSLATION_LABEL;
 
   const resize = () => subtitles.style.setProperty('--subtitle-size', `${slider.value}px`);
-  slider.addEventListener('input', resize);
+  const settings = loadSettings();
+  slider.value = String(settings.size);
+  slider.addEventListener('input', () => {
+    resize();
+    settings.size = Number(slider.value);
+    saveSettings(settings);
+  });
   resize();
 
   const listen = find<HTMLButtonElement>('.listen');
   const tip = find<HTMLElement>('.tip');
   const voiceList = find<HTMLSelectElement>('select');
   const speed = find<HTMLInputElement>('.speed');
+  speed.value = String(settings.rate);
+  speed.addEventListener('input', () => {
+    settings.rate = Number(speed.value);
+    saveSettings(settings);
+  });
+  voiceList.addEventListener('change', () => {
+    settings.voiceName = voiceList.value;
+    saveSettings(settings);
+  });
   const canSpeak = 'speechSynthesis' in window;
   const speaker = canSpeak
     ? new Speaker(new WebVoice(), () => ({
@@ -54,7 +73,7 @@ export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): 
 
   // The voice list often arrives after the page has loaded.
   function listVoices(): void {
-    const chosen = voiceList.value;
+    const chosen = settings.voiceName;
     const spanish = speechSynthesis.getVoices().filter((voice) => /^es\b/i.test(voice.lang));
     const preferred = pickSpanishVoice(spanish)?.name;
     voiceList.replaceChildren(
@@ -68,13 +87,18 @@ export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): 
     speechSynthesis.addEventListener?.('voiceschanged', listVoices);
   } else listen.disabled = true;
 
+  function showVoiceChoice(): void {
+    listen.setAttribute('aria-pressed', String(settings.speak));
+    listen.textContent = settings.speak ? 'Silenciar la voz' : 'Escuchar en español';
+    tip.hidden = !settings.speak;
+  }
+  showVoiceChoice();
   listen.addEventListener('click', () => {
     if (!speaker) return;
-    const on = listen.getAttribute('aria-pressed') !== 'true';
-    listen.setAttribute('aria-pressed', String(on));
-    listen.textContent = on ? 'Silenciar la voz' : 'Escuchar en español';
-    tip.hidden = !on;
-    if (on) speaker.enable('Voz activada.');
+    settings.speak = !settings.speak;
+    saveSettings(settings);
+    showVoiceChoice();
+    if (settings.speak) speaker.enable('Voz activada.');
     else speaker.disable();
   });
 
@@ -143,8 +167,14 @@ export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): 
     if (!source) return;
     const next = !listening;
     setListening(next);
-    if (next) source.start();
-    else source.stop();
+    // The voice is started by this same tap: iPhones only allow speech that a tap has started.
+    if (next) {
+      if (settings.speak) speaker?.enable('Voz activada.');
+      source.start();
+    } else {
+      source.stop();
+      speaker?.disable();
+    }
   });
   document.addEventListener('visibilitychange', () => {
     if (listening && document.visibilityState === 'visible') void keepAwake();
