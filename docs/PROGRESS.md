@@ -64,6 +64,12 @@ localStorage on each phone (spec says IndexedDB; revisit with saved sermons). Fu
 edit distance, 1 change from 6 letters, 2 from 9; 20 long Bible names built in. Not done: keeping
 names untranslated by DeepL, underlining corrected words, Phase 4 checkpoint.
 
+## Phase 5: My sermons (built 2026-12-31, waiting for a real-phone test)
+IndexedDB on the phone; one entry per Empezar-to-Detener, saved sentence by sentence; list, read,
+show English, delete one or all, optional auto-delete (default never). Privacy page updated. The two
+AI buttons come in Phase 6. Note: Safari may clear a site's storage after 7 days of Safari use
+without a visit (not tested).
+
 ## Decisions
 - Pastor approved live transcription (reported by Gerson, 2026-12-30).
 - Testing continues on an iPhone; dad's Android is not available for now (2026-12-30).

@@ -45,7 +45,13 @@ export default defineConfig({
     outDir: '../dist',
     emptyOutDir: true,
     rollupOptions: {
-      input: ['app/index.html', 'app/prueba.html', 'app/envivo.html', 'app/privacidad.html'],
+      input: [
+        'app/index.html',
+        'app/prueba.html',
+        'app/envivo.html',
+        'app/privacidad.html',
+        'app/sermones.html',
+      ],
     },
   },
 });

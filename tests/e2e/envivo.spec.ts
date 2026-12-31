@@ -133,3 +133,25 @@ test('uses the saved church words before translating', async ({ page }) => {
   await page.getByRole('button', { name: 'Empezar' }).click();
   await expect.poll(() => sent).toEqual(['God so loved the whole Earth.']);
 });
+
+test('saves the sermon on the phone, shows it, and deletes it', async ({ page }) => {
+  await page.route('https://worker.test/translate', (route) =>
+    route.fulfill({
+      json: { text: 'De tal manera amó Dios al mundo.' },
+      headers: { 'Access-Control-Allow-Origin': '*' },
+    }),
+  );
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Empezar' }).click();
+  await expect(page.locator('.subtitles p')).toBeVisible();
+  await page.getByRole('button', { name: 'Detener' }).click();
+  await page.getByRole('link', { name: 'Mis sermones' }).click();
+  await page.locator('#app > button').first().click();
+  await expect(page.getByText('De tal manera amó Dios al mundo.')).toBeVisible();
+  await expect(page.getByText('God so loved the whole world.')).toBeHidden();
+  await page.getByRole('button', { name: 'Mostrar inglés' }).click();
+  await expect(page.getByText('God so loved the whole world.')).toBeVisible();
+  page.on('dialog', (dialog) => void dialog.accept());
+  await page.getByRole('button', { name: 'Borrar este sermón' }).click();
+  await expect(page.getByText('Todavía no hay sermones guardados.')).toBeVisible();
+});

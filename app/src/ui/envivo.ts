@@ -7,6 +7,7 @@ import { findReferences, spanishReference, type Reference } from '../bible/refer
 import { verseText } from '../bible/verses';
 import { applyWords } from '../glossary/words';
 import { renderWords } from './words';
+import { saveSermon, type Sermon } from '../storage/sermons';
 import { loadSettings, saveSettings } from '../storage/settings';
 import { findRecognition, WebSpeechSource } from '../speech/web';
 import { Speaker } from '../voice/speaker';
@@ -26,6 +27,7 @@ export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): 
     <h1>En vivo</h1>
     <div class="bar"><button type="button" class="start">Empezar</button></div>
     <p role="status">Detenido</p>
+    <p class="saved"><a href="./sermones.html">Mis sermones</a></p>
     <button type="button" class="listen"></button>
     <p class="tip">Póngase los audífonos.</p>
     <p class="label"></p>
@@ -110,6 +112,16 @@ export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): 
     else speaker.disable();
   });
 
+  // One sermon is one Empezar-to-Detener session; it is saved as each sentence arrives.
+  let sermon: Sermon | undefined;
+  function keep(subtitle: Subtitle): void {
+    if (!sermon) return;
+    sermon.lines.push(subtitle);
+    saveSermon(sermon).catch(() => {
+      // Storage blocked or full: live subtitles keep working.
+    });
+  }
+
   let lastCard = '';
   async function showVerse(reference: Reference, after: Element): Promise<void> {
     const name = spanishReference(reference);
@@ -127,7 +139,9 @@ export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): 
     card.scrollIntoView({ block: 'nearest' });
   }
 
-  function show({ english, spanish }: Subtitle): void {
+  function show(subtitle: Subtitle): void {
+    const { english, spanish } = subtitle;
+    keep(subtitle);
     const line = document.createElement('p');
     line.textContent = spanish ?? english;
     line.lang = spanish === undefined ? 'en' : 'es';
@@ -166,6 +180,8 @@ export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): 
 
   function setListening(value: boolean): void {
     listening = value;
+    // Leaving the page would stop listening, so the link is hidden meanwhile.
+    find<HTMLElement>('.saved').hidden = value;
     button.textContent = value ? 'Detener' : 'Empezar';
     if (value) void keepAwake();
     else {
@@ -197,6 +213,9 @@ export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): 
     setListening(next);
     // The voice is started by this same tap: iPhones only allow speech that a tap has started.
     if (next) {
+      sermon = { id: Date.now(), lines: [] };
+      // Asks the browser not to clear the saved sermons when space is low.
+      void navigator.storage?.persist?.();
       if (settings.speak) speaker?.enable('Voz activada.');
       source.start();
     } else {

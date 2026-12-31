@@ -5,9 +5,11 @@ export interface Settings {
   voiceName: string;
   rate: number;
   size: number;
+  /** Delete saved sermons older than this; 0 keeps them. */
+  keepWeeks: number;
 }
 
-export const DEFAULTS: Settings = { speak: true, voiceName: '', rate: 1, size: 32 };
+export const DEFAULTS: Settings = { speak: true, voiceName: '', rate: 1, size: 32, keepWeeks: 0 };
 const KEY = 'settings';
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
