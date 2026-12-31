@@ -55,7 +55,8 @@ aloud, at most 8 verses. Known limit: a reference split across two sentences get
 ## Security check (2026-12-31, asked by Gerson)
 Added a Content Security Policy to built pages and pinned GitHub Actions to exact commits. Open:
 2 moderate `npm audit` findings in a build tool (minimatch; not shipped to phones); the Worker's
-origin check can be faked by non-browser programs (caps limit the harm); no `Privacidad` page yet.
+origin check can be faked by non-browser programs (caps limit the harm). `Privacidad` page added (not legally reviewed; must be updated when
+Gemini or saved sermons are added).
 
 ## Decisions
 - Pastor approved live transcription (reported by Gerson, 2026-12-30).

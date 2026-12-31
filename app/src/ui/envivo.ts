@@ -33,6 +33,7 @@ export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): 
       <label>Voz <select></select></label>
       <label>Velocidad de la voz <input type="range" class="speed" min="0.8" max="1.3" step="0.05" /></label>
       <label>Tamaño de la letra <input type="range" class="size" min="24" max="56" /></label>
+      <p><a href="./privacidad.html">Privacidad</a></p>
     </details>
     <div class="subtitles" aria-live="polite"></div>`;
   const find = <T extends Element>(selector: string) => root.querySelector<T>(selector) as T;

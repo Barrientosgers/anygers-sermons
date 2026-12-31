@@ -10,3 +10,13 @@ test('the site opens ready to start and with no console errors', async ({ page }
   await expect(page.getByRole('button', { name: 'Empezar' })).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('the privacy page is reachable from Ajustes and says where the text goes', async ({
+  page,
+}) => {
+  await page.goto('./');
+  await page.getByText('Ajustes').click();
+  await page.getByRole('link', { name: 'Privacidad' }).click();
+  await expect(page.getByRole('heading', { name: 'Privacidad' })).toBeVisible();
+  await expect(page.locator('main')).toContainText('DeepL');
+});
