@@ -22,7 +22,7 @@ function securityPolicy(): Plugin {
             "default-src 'none'",
             "script-src 'self'",
             "style-src 'self'",
-            'img-src data:',
+            "img-src 'self'",
             `connect-src 'self' ${worker}`.trim(),
             "base-uri 'none'",
             "form-action 'none'",

@@ -84,6 +84,10 @@ Gerson chose "Serena" (light) with "Noche" (dark) from a mockup. Start screen wi
 bottom menu; a bottom bar while listening; system fonts and inline icons (nothing downloaded).
 Waiting for a real-phone check.
 
+## Icon (2026-12-31)
+Gerson chose "the book that speaks": `app/public/icon.svg` and `apple-touch-icon.png` (drawn for
+this project). Home-screen use is still untested for listening.
+
 ## Decisions
 - Pastor approved live transcription (reported by Gerson, 2026-12-30).
 - Testing continues on an iPhone; dad's Android is not available for now (2026-12-30).

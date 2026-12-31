@@ -27,3 +27,12 @@ test('the help page is one tap away, and the links hide while listening', async 
   await expect(page.getByRole('heading', { name: 'Ayuda' })).toBeVisible();
   await expect(page.locator('.steps li')).toHaveCount(3);
 });
+
+test('the icon loads for the logo and the home screen', async ({ page, request }) => {
+  await page.goto('./');
+  await expect(page.locator('.hero img')).toHaveJSProperty('complete', true);
+  await expect(page.locator('.hero img')).not.toHaveJSProperty('naturalWidth', 0);
+  expect((await request.get('./apple-touch-icon.png')).headers()['content-type']).toContain(
+    'image/png',
+  );
+});

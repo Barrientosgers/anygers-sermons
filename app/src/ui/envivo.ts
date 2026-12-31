@@ -26,7 +26,7 @@ const STATES = {
 export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): void {
   root.innerHTML = `
     <div class="shell">
-      <header class="hero"><p>AnyGer's Sermons</p><h1>El sermón,<br />en español</h1></header>
+      <header class="hero"><p><img src="./icon.svg" alt="" width="40" height="40" />AnyGer's Sermons</p><h1>El sermón,<br />en español</h1></header>
       <div class="top">
         <p role="status"></p>
         <button type="button" class="gear" aria-label="Ajustes">${icon('gear')}</button>
