@@ -9,7 +9,7 @@
   "exports": { "UsageMeter": { "type": "durable-object", "storage": "sqlite" } },
   "vars": {
     // Add the app's published address here (comma-separated).
-    "ALLOWED_ORIGINS": "http://localhost:5173",
+    "ALLOWED_ORIGINS": "http://localhost:5173,https://barrientosgers.github.io",
     "TARGET_LANG": "ES-419",
     // Under DeepL Free's 500,000 a month. Two phones use roughly 70,000 per sermon (estimate).
     "DAILY_CHARS": "100000",

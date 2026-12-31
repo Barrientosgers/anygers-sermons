@@ -20,6 +20,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          # The translation Worker's public address (not a secret).
+          VITE_WORKER_URL: https://anygers-sermons.anygers-sermons.workers.dev
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
