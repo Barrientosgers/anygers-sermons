@@ -129,7 +129,7 @@ test('uses the saved church words before translating', async ({ page }) => {
     });
   });
   await page.goto('./');
-  await page.getByText('Ajustes').click();
+  await page.getByRole('button', { name: 'Ajustes' }).click();
   await page.getByLabel('Palabra correcta').fill('Earth');
   await page.getByLabel('El teléfono escribe (opcional)').fill('world');
   await page.getByRole('button', { name: 'Agregar' }).click();

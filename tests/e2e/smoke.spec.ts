@@ -15,7 +15,7 @@ test('the privacy page is reachable from Ajustes and says where the text goes', 
   page,
 }) => {
   await page.goto('./');
-  await page.getByText('Ajustes').click();
+  await page.getByRole('button', { name: 'Ajustes' }).click();
   await page.getByRole('link', { name: 'Privacidad' }).click();
   await expect(page.getByRole('heading', { name: 'Privacidad' })).toBeVisible();
   await expect(page.locator('main')).toContainText('DeepL');

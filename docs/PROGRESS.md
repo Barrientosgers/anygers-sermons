@@ -79,6 +79,11 @@ Done: Ayuda, Privacidad, microphone explanation, keep-screen-on tip, verse cards
 bigger back links, README and architecture notes. Not done: home-screen install (speech may not work
 there), a full accessibility check, the parents using it without help (the phase's finish line).
 
+## Redesign (2026-12-31)
+Gerson chose "Serena" (light) with "Noche" (dark) from a mockup. Start screen with a round button and
+bottom menu; a bottom bar while listening; system fonts and inline icons (nothing downloaded).
+Waiting for a real-phone check.
+
 ## Decisions
 - Pastor approved live transcription (reported by Gerson, 2026-12-30).
 - Testing continues on an iPhone; dad's Android is not available for now (2026-12-30).

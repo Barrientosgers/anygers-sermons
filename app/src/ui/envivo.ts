@@ -14,37 +14,64 @@ import { Speaker } from '../voice/speaker';
 import { WebVoice } from '../voice/web';
 import { MACHINE_TRANSLATION_LABEL } from './labels';
 import { pickSpanishVoice } from '../voice/pick';
+import { icon } from './icons';
 
 const STATES = {
   listening: 'Escuchando…',
   restarting: 'Escuchando…',
-  stopped: 'Detenido',
+  stopped: '',
   failed: 'No se pudo escuchar. Revise el permiso del micrófono e intente otra vez.',
 };
 
 export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): void {
   root.innerHTML = `
-    <h1>En vivo</h1>
-    <div class="bar"><button type="button" class="start">Empezar</button></div>
-    <p role="status">Detenido</p>
-    <p class="mic">Necesitamos el micrófono para escuchar al pastor.</p>
-    <p class="awake" hidden>Toque la pantalla de vez en cuando para que no se apague.</p>
-    <nav class="saved"><a href="./ayuda.html">Ayuda</a> <a href="./sermones.html">Mis sermones</a></nav>
-    <button type="button" class="listen"></button>
-    <p class="tip">Póngase los audífonos.</p>
-    <p class="label"></p>
-    <p class="notice" hidden></p>
-    <details>
-      <summary>Ajustes</summary>
-      <label>Voz <select></select></label>
-      <label>Velocidad de la voz <input type="range" class="speed" min="0.8" max="1.3" step="0.05" /></label>
-      <label>Tamaño de la letra <input type="range" class="size" min="24" max="56" /></label>
-      <section class="words"></section>
-      <p><a href="./privacidad.html">Privacidad</a></p>
-    </details>
-    <div class="subtitles" aria-live="polite"></div>`;
+    <div class="shell">
+      <header class="hero"><p>AnyGer's Sermons</p><h1>El sermón,<br />en español</h1></header>
+      <div class="top">
+        <p role="status"></p>
+        <button type="button" class="gear" aria-label="Ajustes">${icon('gear')}</button>
+      </div>
+      <section class="panel" hidden>
+        <h2>Ajustes</h2>
+        <label>Voz <select></select></label>
+        <label>Velocidad de la voz <input type="range" class="speed" min="0.8" max="1.3" step="0.05" /></label>
+        <label>Tamaño de la letra <input type="range" class="size" min="24" max="56" /></label>
+        <section class="words"></section>
+        <p><a href="./privacidad.html">Privacidad</a></p>
+        <button type="button" class="close">Cerrar ajustes</button>
+      </section>
+      <main class="stage">
+        <p class="notice" hidden></p>
+        <div class="subtitles" aria-live="polite"></div>
+      </main>
+      <div class="dock">
+        <button type="button" class="start">${icon('mic')}${icon('stop')}<span>Empezar</span></button>
+        <button type="button" class="listen"></button>
+        <p class="tip">${icon('phones')}Póngase los audífonos.</p>
+        <p class="mic">Necesitamos el micrófono para escuchar al pastor.</p>
+        <p class="awake" hidden>Toque la pantalla de vez en cuando para que no se apague.</p>
+      </div>
+      <p class="label"></p>
+      <nav class="saved">
+        <a href="./ayuda.html">${icon('help')}Ayuda</a>
+        <a href="./sermones.html">${icon('book')}Mis sermones</a>
+        <button type="button" class="open-settings">${icon('gear')}Ajustes</button>
+      </nav>
+    </div>`;
   const find = <T extends Element>(selector: string) => root.querySelector<T>(selector) as T;
   const button = find<HTMLButtonElement>('.start');
+  const buttonText = find<HTMLElement>('.start span');
+  const shell = find<HTMLElement>('.shell');
+  const panel = find<HTMLElement>('.panel');
+  const showSettings = (open: boolean) => {
+    panel.hidden = !open;
+    shell.classList.toggle('settings-open', open);
+  };
+  find<HTMLElement>('.gear').addEventListener('click', () => showSettings(Boolean(panel.hidden)));
+  find<HTMLElement>('.open-settings').addEventListener('click', () =>
+    showSettings(Boolean(panel.hidden)),
+  );
+  find<HTMLElement>('.close').addEventListener('click', () => showSettings(false));
   const status = find<HTMLElement>('[role=status]');
   const notice = find<HTMLElement>('.notice');
   const slider = find<HTMLInputElement>('.size');
@@ -101,7 +128,9 @@ export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): 
 
   function showVoiceChoice(): void {
     listen.setAttribute('aria-pressed', String(settings.speak));
-    listen.textContent = settings.speak ? 'Silenciar la voz' : 'Escuchar en español';
+    listen.innerHTML = settings.speak
+      ? `${icon('sound')}<span>Voz activada</span>`
+      : `${icon('mute')}<span>Voz apagada</span>`;
     tip.hidden = !settings.speak;
   }
   showVoiceChoice();
@@ -142,6 +171,7 @@ export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): 
     line.textContent = spanish ?? english;
     line.lang = spanish === undefined ? 'en' : 'es';
     subtitles.append(line);
+    shell.classList.add('live');
     line.scrollIntoView({ block: 'end' });
     for (const reference of findReferences(english)) void showVerse(reference, line);
     // English fallbacks are shown but never read by the Spanish voice.
@@ -183,7 +213,11 @@ export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): 
     find<HTMLElement>('.saved').hidden = value;
     find<HTMLElement>('.mic').hidden = value;
     if (!value) find<HTMLElement>('.awake').hidden = true;
-    button.textContent = value ? 'Detener' : 'Empezar';
+    buttonText.textContent = value ? 'Detener' : 'Empezar';
+    shell.classList.toggle('on', value);
+    // The subtitle layout stays after stopping, so the last sentences remain readable.
+    shell.classList.toggle('live', value || subtitles.childElementCount > 0);
+    if (value) showSettings(false);
     if (value) void keepAwake();
     else {
       void wakeLock?.release();
