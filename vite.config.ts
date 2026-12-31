@@ -51,6 +51,7 @@ export default defineConfig({
         'app/envivo.html',
         'app/privacidad.html',
         'app/sermones.html',
+        'app/ayuda.html',
       ],
     },
   },

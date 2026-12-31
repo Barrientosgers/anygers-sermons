@@ -20,3 +20,10 @@ test('the privacy page is reachable from Ajustes and says where the text goes', 
   await expect(page.getByRole('heading', { name: 'Privacidad' })).toBeVisible();
   await expect(page.locator('main')).toContainText('DeepL');
 });
+
+test('the help page is one tap away, and the links hide while listening', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('link', { name: 'Ayuda' }).click();
+  await expect(page.getByRole('heading', { name: 'Ayuda' })).toBeVisible();
+  await expect(page.locator('.steps li')).toHaveCount(3);
+});

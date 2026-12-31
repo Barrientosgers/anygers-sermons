@@ -27,7 +27,7 @@ export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): 
     <h1>En vivo</h1>
     <div class="bar"><button type="button" class="start">Empezar</button></div>
     <p role="status">Detenido</p>
-    <p class="saved"><a href="./sermones.html">Mis sermones</a></p>
+    <nav class="saved"><a href="./ayuda.html">Ayuda</a> <a href="./sermones.html">Mis sermones</a></nav>
     <button type="button" class="listen"></button>
     <p class="tip">Póngase los audífonos.</p>
     <p class="label"></p>

@@ -70,6 +70,10 @@ show English, delete one or all, optional auto-delete (default never). Privacy p
 AI buttons come in Phase 6. Note: Safari may clear a site's storage after 7 days of Safari use
 without a visit (not tested).
 
+## Help screen (2026-12-31)
+Phase 6 skipped for now (Gerson). Added "Ayuda" (three picture steps and tips). Home-screen install
+steps left out: speech recognition may not work there (SERVICES.md).
+
 ## Decisions
 - Pastor approved live transcription (reported by Gerson, 2026-12-30).
 - Testing continues on an iPhone; dad's Android is not available for now (2026-12-30).

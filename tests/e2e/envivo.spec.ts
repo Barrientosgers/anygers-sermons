@@ -144,6 +144,7 @@ test('saves the sermon on the phone, shows it, and deletes it', async ({ page })
   await page.goto('./');
   await page.getByRole('button', { name: 'Empezar' }).click();
   await expect(page.locator('.subtitles p')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Mis sermones' })).toBeHidden();
   await page.getByRole('button', { name: 'Detener' }).click();
   await page.getByRole('link', { name: 'Mis sermones' }).click();
   await page.locator('#app > button').first().click();
