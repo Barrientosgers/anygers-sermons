@@ -13,3 +13,4 @@ Real-phone results go here (from Phase 1).
 | 2026-12-31 | Gerson's test iPhone | Published site | One tap on Empezar started listening and the voice (Gerson's report) | None reported | - |
 | 2026-12-31 | Gerson's test iPhone | Published site | Verse card appeared (Gerson's report) | None reported | - |
 | 2026-12-31 | Gerson's test iPhone | Published site, with security policy | Subtitles, voice and verse card still worked (Gerson's report) | None reported | - |
+| 2026-12-31 | Gerson's test iPhone | Published site | Church word list worked (Gerson's report) | None reported | - |
