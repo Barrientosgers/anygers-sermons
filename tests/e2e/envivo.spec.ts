@@ -74,3 +74,32 @@ test('reads the Spanish aloud after one tap', async ({ page }) => {
     .poll(() => page.evaluate(() => (window as unknown as { spoken: string[] }).spoken))
     .toEqual(['Voz activada.', 'De tal manera amó Dios al mundo.']);
 });
+
+test('shows a verse card for a reference', async ({ page }) => {
+  await page.addInitScript(() => {
+    const Fake = (window as unknown as { SpeechRecognition: { prototype: FakeSession } })
+      .SpeechRecognition;
+    Fake.prototype.start = function (this: FakeSession) {
+      setTimeout(() => {
+        const transcript = 'Please open your Bibles to John 3:16.';
+        const result = Object.assign([{ transcript }], { isFinal: true });
+        this.onresult?.({ resultIndex: 0, results: [result] });
+      }, 10);
+    };
+  });
+  await page.route('https://worker.test/translate', (route) =>
+    route.fulfill({
+      json: { text: 'Abran sus Biblias en Juan 3:16.' },
+      headers: { 'Access-Control-Allow-Origin': '*' },
+    }),
+  );
+  await page.goto('./envivo.html');
+  await page.getByRole('button', { name: 'Empezar' }).click();
+  await expect(page.locator('.subtitles cite')).toHaveText('Juan 3:16 (RV 1909)');
+  await expect(page.locator('.subtitles blockquote')).toContainText('de tal manera amó Dios');
+});
+
+interface FakeSession {
+  start(): void;
+  onresult?: (event: unknown) => void;
+}

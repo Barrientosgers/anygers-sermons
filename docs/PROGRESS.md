@@ -49,8 +49,8 @@ saved on the phone. `inicio.ts` and `main.ts` are now unused; delete if Gerson a
 ## Phase 4: smart matching and verses (started 2026-12-31 at Gerson's request)
 Phase 3 still needs the parents' home test. Done: book names, reference detection, fixing misheard
 book names before translating (edit distance on a rough sound-alike form, only right before
-"chapter N" or "N:N"). Waiting: approval of the Bible source (BIBLE_SOURCE.md). Not built: verse
-cards, Bible people and church words, glossary editor, underlining corrected words.
+"chapter N" or "N:N"). Verse cards from RV1909 (source approved, BIBLE_SOURCE.md), shown under the sentence, not read
+aloud, at most 8 verses. Known limit: a reference split across two sentences gets no card. Not built: Bible people and church words, glossary editor, underlining corrected words.
 
 ## Decisions
 - Pastor approved live transcription (reported by Gerson, 2026-12-30).

@@ -3,6 +3,8 @@ import { TranslationQueue, type Subtitle } from '../pipeline/queue';
 import { correctBookNames } from '../pipeline/correct';
 import { Segmenter } from '../pipeline/segmenter';
 import { NotConnected, WorkerTranslator } from '../pipeline/translator';
+import { findReferences, spanishReference, type Reference } from '../bible/references';
+import { verseText } from '../bible/verses';
 import { loadSettings, saveSettings } from '../storage/settings';
 import { findRecognition, WebSpeechSource } from '../speech/web';
 import { Speaker } from '../voice/speaker';
@@ -103,12 +105,30 @@ export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): 
     else speaker.disable();
   });
 
+  let lastCard = '';
+  async function showVerse(reference: Reference, after: Element): Promise<void> {
+    const name = spanishReference(reference);
+    if (name === lastCard) return;
+    lastCard = name;
+    const verses = await verseText(reference).catch(() => undefined);
+    if (!verses) return;
+    const card = document.createElement('aside');
+    const title = document.createElement('cite');
+    title.textContent = `${name} (RV 1909)`;
+    const text = document.createElement('blockquote');
+    text.textContent = verses.join(' ');
+    card.append(title, text);
+    after.after(card);
+    card.scrollIntoView({ block: 'nearest' });
+  }
+
   function show({ english, spanish }: Subtitle): void {
     const line = document.createElement('p');
     line.textContent = spanish ?? english;
     line.lang = spanish === undefined ? 'en' : 'es';
     subtitles.append(line);
     line.scrollIntoView({ block: 'end' });
+    for (const reference of findReferences(english)) void showVerse(reference, line);
     // English fallbacks are shown but never read by the Spanish voice.
     if (spanish !== undefined) speaker?.say(spanish);
   }

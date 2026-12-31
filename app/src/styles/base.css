@@ -31,12 +31,12 @@ pre {
   overflow-wrap: anywhere;
 }
 
-.subtitles p {
+.subtitles > p {
   font-size: calc(var(--subtitle-size, 32px) * 0.75);
   line-height: 1.35;
 }
 
-.subtitles p:last-child {
+.subtitles > p:last-of-type {
   font-size: var(--subtitle-size, 32px);
   font-weight: 600;
 }
@@ -72,4 +72,19 @@ select {
   font: inherit;
   min-height: 56px;
   max-width: 100%;
+}
+
+.subtitles aside {
+  border-left: 6px solid #1d4ed8;
+  padding: 0.5rem 1rem;
+}
+
+.subtitles cite {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.subtitles blockquote {
+  margin: 0.5rem 0 0;
+  font-size: calc(var(--subtitle-size, 32px) * 0.75);
 }
