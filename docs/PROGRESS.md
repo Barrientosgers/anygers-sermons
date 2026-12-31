@@ -52,6 +52,11 @@ book names before translating (edit distance on a rough sound-alike form, only r
 "chapter N" or "N:N"). Verse cards from RV1909 (source approved, BIBLE_SOURCE.md), shown under the sentence, not read
 aloud, at most 8 verses. Known limit: a reference split across two sentences gets no card. Not built: Bible people and church words, glossary editor, underlining corrected words.
 
+## Security check (2026-12-31, asked by Gerson)
+Added a Content Security Policy to built pages and pinned GitHub Actions to exact commits. Open:
+2 moderate `npm audit` findings in a build tool (minimatch; not shipped to phones); the Worker's
+origin check can be faked by non-browser programs (caps limit the harm); no `Privacidad` page yet.
+
 ## Decisions
 - Pastor approved live transcription (reported by Gerson, 2026-12-30).
 - Testing continues on an iPhone; dad's Android is not available for now (2026-12-30).

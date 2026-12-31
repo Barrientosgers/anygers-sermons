@@ -1,7 +1,11 @@
 import { expect, test } from '@playwright/test';
 
 // Fake recognizer and fake Worker: tests never call real services.
+let blocked: string[] = [];
+test.afterEach(() => expect(blocked).toEqual([]));
 test.beforeEach(async ({ page }) => {
+  blocked = [];
+  page.on('console', (m) => m.text().includes('Content Security Policy') && blocked.push(m.text()));
   await page.addInitScript(() => {
     class FakeRecognition {
       onstart?: () => void;
@@ -103,3 +107,10 @@ interface FakeSession {
   start(): void;
   onresult?: (event: unknown) => void;
 }
+
+test('has a policy that only allows our own code and our Worker', async ({ page }) => {
+  await page.goto('./');
+  const policy = page.locator('meta[http-equiv="Content-Security-Policy"]');
+  await expect(policy).toHaveAttribute('content', /script-src 'self';/);
+  await expect(policy).toHaveAttribute('content', /connect-src 'self' https:\/\/worker\.test;/);
+});
