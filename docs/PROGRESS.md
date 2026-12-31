@@ -34,8 +34,13 @@ start Phase 3.
 speak 1.15x, more than 4: 1.3x, never above 1.6x; nothing skipped), 'headphones' tip.
 Not verified on a phone: whether listening keeps up while the voice talks, and iPhone voice
 behaviour. Settings are not saved between visits yet.
-The phone test uses a temporary tunnel passed with `deploy --var ALLOWED_ORIGINS:...`; a plain
-deploy goes back to localhost only. Build with `VITE_WORKER_URL` set to the Worker address.
+Listening with the voice on: nothing missed on Gerson's test iPhone (his report).
+
+## Published (2026-12-31, Gerson approved)
+Site: https://barrientosgers.github.io/anygers-sermons/envivo.html (public repo
+Barrientosgers/anygers-sermons). Publish a new version with `gh workflow run pages.yml` after a
+push. Commits use the GitHub noreply address; history was rewritten once before the first push.
+Temporary tunnel closed. Still to do before Phase 3 is done: the parents listen at home.
 
 ## Decisions
 - Pastor approved live transcription (reported by Gerson, 2026-12-30).
@@ -61,7 +66,6 @@ deploy goes back to localhost only. Build with `VITE_WORKER_URL` set to the Work
 - Exact name for the MIT license (LICENSE file not created yet).
 - DeepL may store free-API text permanently: acceptable?
 - Gemini free-tier terms (human review, "not for consumer use"): decide before Phase 6.
-- Before the first push: use a GitHub noreply email for commits if the personal one should stay private.
 
 ## Known bugs
 None.
