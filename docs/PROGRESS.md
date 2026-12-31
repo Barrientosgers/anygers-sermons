@@ -46,6 +46,12 @@ Easier for the parents (Gerson approved, 2026-12-31; moved up from Phase 7): the
 vivo", one big button also starts the voice (on by default), other settings under "Ajustes", choices
 saved on the phone. `inicio.ts` and `main.ts` are now unused; delete if Gerson agrees.
 
+## Phase 4: smart matching and verses (started 2026-12-31 at Gerson's request)
+Phase 3 still needs the parents' home test. Done: book names, reference detection, fixing misheard
+book names before translating (edit distance on a rough sound-alike form, only right before
+"chapter N" or "N:N"). Waiting: approval of the Bible source (BIBLE_SOURCE.md). Not built: verse
+cards, Bible people and church words, glossary editor, underlining corrected words.
+
 ## Decisions
 - Pastor approved live transcription (reported by Gerson, 2026-12-30).
 - Testing continues on an iPhone; dad's Android is not available for now (2026-12-30).

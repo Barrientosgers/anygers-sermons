@@ -1,5 +1,6 @@
 // "En vivo": listen, split into sentences, translate, show big subtitles.
 import { TranslationQueue, type Subtitle } from '../pipeline/queue';
+import { correctBookNames } from '../pipeline/correct';
 import { Segmenter } from '../pipeline/segmenter';
 import { NotConnected, WorkerTranslator } from '../pipeline/translator';
 import { loadSettings, saveSettings } from '../storage/settings';
@@ -122,7 +123,7 @@ export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): 
         : 'La traducción aún no está conectada. Se muestra el texto en inglés.';
     },
   );
-  const segmenter = new Segmenter((sentence) => queue.push(sentence));
+  const segmenter = new Segmenter((sentence) => queue.push(correctBookNames(sentence)));
 
   let listening = false;
   let wakeLock: WakeLockSentinel | undefined;
