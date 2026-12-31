@@ -26,6 +26,7 @@ test('the help page is one tap away, and the links hide while listening', async 
   await page.getByRole('link', { name: 'Ayuda' }).click();
   await expect(page.getByRole('heading', { name: 'Ayuda' })).toBeVisible();
   await expect(page.locator('.steps li')).toHaveCount(3);
+  await expect(page.getByRole('heading', { name: 'Ponga el icono en su teléfono' })).toBeVisible();
 });
 
 test('the icon loads for the logo and the home screen', async ({ page, request }) => {
