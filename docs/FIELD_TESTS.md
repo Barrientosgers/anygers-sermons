@@ -10,3 +10,4 @@ Real-phone results go here (from Phase 1).
 | 2026-12-31 | Gerson's test iPhone | Not yet reported | Live subtitles with real DeepL translation: Spanish appeared a few seconds after each sentence (Gerson's report) | Not yet reported | - |
 | 2026-12-31 | Gerson's test iPhone, AirPods, Safari | Home, video on another device | Spanish voice worked; nothing missed while it spoke (Gerson's report) | None reported | - |
 | 2026-12-31 | Gerson's test iPhone | Published site | Worked from the permanent address (Gerson's report) | None reported | - |
+| 2026-12-31 | Gerson's test iPhone | Published site | One tap on Empezar started listening and the voice (Gerson's report) | None reported | - |
