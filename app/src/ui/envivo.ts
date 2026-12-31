@@ -4,7 +4,7 @@ import { correctBookNames } from '../pipeline/correct';
 import { Segmenter } from '../pipeline/segmenter';
 import { NotConnected, WorkerTranslator } from '../pipeline/translator';
 import { findReferences, spanishReference, type Reference } from '../bible/references';
-import { verseText } from '../bible/verses';
+import { verseCard } from './verse-card';
 import { applyWords } from '../glossary/words';
 import { renderWords } from './words';
 import { saveSermon, type Sermon } from '../storage/sermons';
@@ -27,6 +27,8 @@ export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): 
     <h1>En vivo</h1>
     <div class="bar"><button type="button" class="start">Empezar</button></div>
     <p role="status">Detenido</p>
+    <p class="mic">Necesitamos el micrófono para escuchar al pastor.</p>
+    <p class="awake" hidden>Toque la pantalla de vez en cuando para que no se apague.</p>
     <nav class="saved"><a href="./ayuda.html">Ayuda</a> <a href="./sermones.html">Mis sermones</a></nav>
     <button type="button" class="listen"></button>
     <p class="tip">Póngase los audífonos.</p>
@@ -127,14 +129,8 @@ export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): 
     const name = spanishReference(reference);
     if (name === lastCard) return;
     lastCard = name;
-    const verses = await verseText(reference).catch(() => undefined);
-    if (!verses) return;
-    const card = document.createElement('aside');
-    const title = document.createElement('cite');
-    title.textContent = `${name} (RV 1909)`;
-    const text = document.createElement('blockquote');
-    text.textContent = verses.join(' ');
-    card.append(title, text);
+    const card = await verseCard(reference);
+    if (!card) return;
     after.after(card);
     card.scrollIntoView({ block: 'nearest' });
   }
@@ -170,11 +166,14 @@ export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): 
   let wakeLock: WakeLockSentinel | undefined;
 
   async function keepAwake(): Promise<void> {
+    // Unsupported or refused (for example low battery): ask the user to keep the screen on.
+    const tip = find<HTMLElement>('.awake');
     try {
       wakeLock = await navigator.wakeLock?.request('screen');
+      tip.hidden = Boolean(wakeLock);
       if (!listening) await wakeLock?.release();
     } catch {
-      // Refused (for example low battery). Listening still works while the screen is on.
+      tip.hidden = false;
     }
   }
 
@@ -182,6 +181,8 @@ export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): 
     listening = value;
     // Leaving the page would stop listening, so the link is hidden meanwhile.
     find<HTMLElement>('.saved').hidden = value;
+    find<HTMLElement>('.mic').hidden = value;
+    if (!value) find<HTMLElement>('.awake').hidden = true;
     button.textContent = value ? 'Detener' : 'Empezar';
     if (value) void keepAwake();
     else {

@@ -7,6 +7,8 @@ import {
   type Sermon,
 } from '../storage/sermons';
 import { loadSettings, saveSettings } from '../storage/settings';
+import { findReferences } from '../bible/references';
+import { verseCard } from './verse-card';
 import { MACHINE_TRANSLATION_LABEL } from './labels';
 
 const when = (id: number) =>
@@ -35,6 +37,7 @@ export async function renderSermones(root: HTMLElement): Promise<void> {
     const sermons = await listSermons(settings.keepWeeks);
     const back = element('a', 'Volver');
     back.href = './';
+    back.className = 'back';
     root.replaceChildren(back, element('h1', 'Mis sermones'));
     if (!sermons.length) {
       root.append(element('p', 'Todavía no hay sermones guardados.'));
@@ -88,16 +91,23 @@ export async function renderSermones(root: HTMLElement): Promise<void> {
       toggle.textContent = english ? 'Ocultar inglés' : 'Mostrar inglés';
       draw();
     });
+    // Cards are prepared once, then placed under their sentence each time we redraw.
+    const cards = await Promise.all(
+      sermon.lines.map((line) => Promise.all(findReferences(line.english).map(verseCard))),
+    );
     function draw(): void {
       text.replaceChildren(
-        ...(sermon as Sermon).lines.flatMap((line) => {
+        ...(sermon as Sermon).lines.flatMap((line, index) => {
           const main = element('p', line.spanish ?? line.english);
           main.lang = line.spanish === undefined ? 'en' : 'es';
-          if (!english || line.spanish === undefined) return [main];
-          const original = element('p', line.english);
-          original.lang = 'en';
-          original.className = 'original';
-          return [main, original];
+          const shown: HTMLElement[] = [main];
+          if (english && line.spanish !== undefined) {
+            const original = element('p', line.english);
+            original.lang = 'en';
+            original.className = 'original';
+            shown.push(original);
+          }
+          return [...shown, ...(cards[index] ?? []).filter((card) => card !== undefined)];
         }),
       );
     }

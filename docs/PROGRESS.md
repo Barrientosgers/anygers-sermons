@@ -74,6 +74,11 @@ without a visit (not tested).
 Phase 6 skipped for now (Gerson). Added "Ayuda" (three picture steps and tips). Home-screen install
 steps left out: speech recognition may not work there (SERVICES.md).
 
+## Phase 7: polish (started 2026-12-31)
+Done: Ayuda, Privacidad, microphone explanation, keep-screen-on tip, verse cards in saved sermons,
+bigger back links, README and architecture notes. Not done: home-screen install (speech may not work
+there), a full accessibility check, the parents using it without help (the phase's finish line).
+
 ## Decisions
 - Pastor approved live transcription (reported by Gerson, 2026-12-30).
 - Testing continues on an iPhone; dad's Android is not available for now (2026-12-30).

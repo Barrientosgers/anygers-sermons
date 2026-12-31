@@ -74,17 +74,17 @@ select {
   max-width: 100%;
 }
 
-.subtitles aside {
+.verse {
   border-left: 6px solid #1d4ed8;
   padding: 0.5rem 1rem;
 }
 
-.subtitles cite {
+.verse cite {
   font-style: normal;
   font-weight: 700;
 }
 
-.subtitles blockquote {
+.verse blockquote {
   margin: 0.5rem 0 0;
   font-size: calc(var(--subtitle-size, 32px) * 0.75);
 }
@@ -129,4 +129,11 @@ nav[hidden] {
 .steps span {
   display: block;
   font-size: 3rem;
+}
+
+.back {
+  display: inline-block;
+  min-height: 56px;
+  line-height: 56px;
+  min-width: 56px;
 }

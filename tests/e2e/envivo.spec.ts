@@ -101,6 +101,10 @@ test('shows a verse card for a reference', async ({ page }) => {
   await page.getByRole('button', { name: 'Empezar' }).click();
   await expect(page.locator('.subtitles cite')).toHaveText('Juan 3:16 (RV 1909)');
   await expect(page.locator('.subtitles blockquote')).toContainText('de tal manera amó Dios');
+  await page.getByRole('button', { name: 'Detener' }).click();
+  await page.getByRole('link', { name: 'Mis sermones' }).click();
+  await page.locator('#app > button').first().click();
+  await expect(page.locator('.verse cite')).toHaveText('Juan 3:16 (RV 1909)');
 });
 
 interface FakeSession {
