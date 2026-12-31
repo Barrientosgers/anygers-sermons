@@ -58,6 +58,12 @@ Added a Content Security Policy to built pages and pinned GitHub Actions to exac
 origin check can be faked by non-browser programs (caps limit the harm). `Privacidad` page added (not legally reviewed; must be updated when
 Gemini or saved sermons are added).
 
+## Church word list (2026-12-31)
+"Ajustes → Palabras de la iglesia": correct word plus optional "what the phone writes"; saved in
+localStorage on each phone (spec says IndexedDB; revisit with saved sermons). Fuzzy: sound-alike
+edit distance, 1 change from 6 letters, 2 from 9; 20 long Bible names built in. Not done: keeping
+names untranslated by DeepL, underlining corrected words, Phase 4 checkpoint.
+
 ## Decisions
 - Pastor approved live transcription (reported by Gerson, 2026-12-30).
 - Testing continues on an iPhone; dad's Android is not available for now (2026-12-30).

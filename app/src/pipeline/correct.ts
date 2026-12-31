@@ -23,7 +23,8 @@ export function distance(a: string, b: string): number {
 const NAMES = [...new Set(BOOKS.map((book) => book.english.replace(/^\d /, '')))];
 const BEFORE_REFERENCE = /\b([A-Za-z]+)(?=,?\s+(?:chapter\s+\d|\d{1,3}:\d))/g;
 
-const sound = (word: string) => word.toLowerCase().replaceAll('ph', 'f').replace(/(.)\1/g, '$1');
+export const sound = (word: string) =>
+  word.toLowerCase().replaceAll('ph', 'f').replace(/(.)\1/g, '$1');
 
 function closestName(word: string): string | undefined {
   // Short words are too easy to confuse ("job", "mark", "luke").

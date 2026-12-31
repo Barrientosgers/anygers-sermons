@@ -114,3 +114,22 @@ test('has a policy that only allows our own code and our Worker', async ({ page 
   await expect(policy).toHaveAttribute('content', /script-src 'self';/);
   await expect(policy).toHaveAttribute('content', /connect-src 'self' https:\/\/worker\.test;/);
 });
+
+test('uses the saved church words before translating', async ({ page }) => {
+  const sent: string[] = [];
+  await page.route('https://worker.test/translate', (route) => {
+    sent.push((route.request().postDataJSON() as { text: string }).text);
+    return route.fulfill({
+      json: { text: 'Hola.' },
+      headers: { 'Access-Control-Allow-Origin': '*' },
+    });
+  });
+  await page.goto('./');
+  await page.getByText('Ajustes').click();
+  await page.getByLabel('Palabra correcta').fill('Earth');
+  await page.getByLabel('El teléfono escribe (opcional)').fill('world');
+  await page.getByRole('button', { name: 'Agregar' }).click();
+  await page.reload();
+  await page.getByRole('button', { name: 'Empezar' }).click();
+  await expect.poll(() => sent).toEqual(['God so loved the whole Earth.']);
+});

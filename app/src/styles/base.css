@@ -88,3 +88,10 @@ select {
   margin: 0.5rem 0 0;
   font-size: calc(var(--subtitle-size, 32px) * 0.75);
 }
+
+input:not([type]) {
+  font: inherit;
+  min-height: 56px;
+  width: 100%;
+  box-sizing: border-box;
+}

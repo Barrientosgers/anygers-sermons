@@ -5,6 +5,8 @@ import { Segmenter } from '../pipeline/segmenter';
 import { NotConnected, WorkerTranslator } from '../pipeline/translator';
 import { findReferences, spanishReference, type Reference } from '../bible/references';
 import { verseText } from '../bible/verses';
+import { applyWords } from '../glossary/words';
+import { renderWords } from './words';
 import { loadSettings, saveSettings } from '../storage/settings';
 import { findRecognition, WebSpeechSource } from '../speech/web';
 import { Speaker } from '../voice/speaker';
@@ -33,6 +35,7 @@ export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): 
       <label>Voz <select></select></label>
       <label>Velocidad de la voz <input type="range" class="speed" min="0.8" max="1.3" step="0.05" /></label>
       <label>Tamaño de la letra <input type="range" class="size" min="24" max="56" /></label>
+      <section class="words"></section>
       <p><a href="./privacidad.html">Privacidad</a></p>
     </details>
     <div class="subtitles" aria-live="polite"></div>`;
@@ -44,6 +47,7 @@ export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): 
   const subtitles = find<HTMLElement>('.subtitles');
   find<HTMLElement>('.label').textContent = MACHINE_TRANSLATION_LABEL;
 
+  const words = renderWords(find<HTMLElement>('.words'));
   const resize = () => subtitles.style.setProperty('--subtitle-size', `${slider.value}px`);
   const settings = loadSettings();
   slider.value = String(settings.size);
@@ -144,7 +148,9 @@ export function renderEnVivo(root: HTMLElement, workerUrl: string | undefined): 
         : 'La traducción aún no está conectada. Se muestra el texto en inglés.';
     },
   );
-  const segmenter = new Segmenter((sentence) => queue.push(correctBookNames(sentence)));
+  const segmenter = new Segmenter((sentence) =>
+    queue.push(correctBookNames(applyWords(sentence, words()))),
+  );
 
   let listening = false;
   let wakeLock: WakeLockSentinel | undefined;
