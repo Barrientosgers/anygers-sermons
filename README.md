@@ -34,6 +34,9 @@ with Apple, Google, DeepL, Cloudflare, GitHub or any church translation company.
 
 Built with AI assistance and reviewed by a human.
 
+[MIT license](LICENSE). The Reina-Valera 1909 text is public domain
+([source](docs/BIBLE_SOURCE.md)).
+
 ## Run your own copy
 
 You need free GitHub, Cloudflare and DeepL API accounts.

@@ -4,7 +4,7 @@
 
 ## Free
 - [x] Runs on free plans: GitHub Pages, Cloudflare Workers Free, DeepL free API (SERVICES.md).
-- [ ] No card or billing linked to any service: **not confirmed** for DeepL or Cloudflare.
+- [x] No payment card added for this project (Gerson's report, 2026-12-31).
 - [x] Caps under the limit: 100,000 a day and 450,000 a month; DeepL shows 1,000,000 monthly
       (Gerson's report).
 - [x] No endless retries: `queue.ts` (tests in `pipeline.test.ts`).
@@ -27,7 +27,7 @@
 - [x] Name: a web search found no other "AnyGer's Sermons" app (2026-12-31). The USPTO database and
       the app stores were **not** searched directly.
 - [x] No claimed affiliation (README).
-- [ ] MIT `LICENSE` file: waiting for the exact name.
+- [x] MIT `LICENSE` file (Gerson Barrientos).
 
 ## Known open items
 - 2 moderate `npm audit` findings in a build tool (not shipped to phones).

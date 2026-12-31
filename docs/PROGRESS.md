@@ -91,6 +91,10 @@ this project). It works opened from the Home Screen on Gerson's test iPhone (his
 Ayuda now has home-screen steps for iPhone and Android (2026-12-31). Menu names are from a web
 search, not checked on a phone; Android untested.
 
+## Version 1.0.0 (2026-12-31)
+Launched at Gerson's request before the Sunday field test (Phase 8), which is still to do. MIT
+license added; no payment card was added to any service (his report).
+
 ## Decisions
 - Pastor approved live transcription (reported by Gerson, 2026-12-30).
 - Testing continues on an iPhone; dad's Android is not available for now (2026-12-30).
